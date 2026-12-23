@@ -24,8 +24,8 @@ import com.example.cutilah.database.LeaveApplicationEntity
 fun ViewAllRequestsScreen(
     department: String,
     allRequests: List<LeaveApplicationEntity>,
-    onApprove: (Int) -> Unit,
-    onReject: (Int) -> Unit,
+    onApprove: (Int, String) -> Unit,
+    onReject: (Int, String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
     var selectedTab by remember { mutableStateOf(0) }
@@ -96,7 +96,9 @@ fun ViewAllRequestsScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(filteredRequests) { request ->
+                    items(filteredRequests, key = { it.leave_id }) { request ->
+                        var remark by remember { mutableStateOf("") }
+                        var remarkMissing by remember { mutableStateOf(false) }
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(14.dp),
@@ -144,16 +146,33 @@ fun ViewAllRequestsScreen(
                                 Text("Type: ${request.leave_type}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF495057))
                                 Text("Duration: ${request.leave_start} to ${request.leave_end}", fontSize = 13.sp, color = Color(0xFF495057))
                                 Text("Reason: ${request.leave_reason}", fontSize = 13.sp, color = Color.Gray)
+                                request.leave_remark?.let {
+                                    Text("Remark: $it", fontSize = 13.sp, color = Color.Gray)
+                                }
 
                                 // Render Action Items only on the Pending Tab view block
                                 if (selectedTab == 0) {
                                     Spacer(modifier = Modifier.height(14.dp))
+                                    OutlinedTextField(
+                                        value = remark,
+                                        onValueChange = { remark = it; remarkMissing = false },
+                                        label = { Text("Remark (required to reject)") },
+                                        isError = remarkMissing,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    if (remarkMissing) {
+                                        Text("Enter a remark before rejecting.", fontSize = 12.sp, color = Color(0xFFC62828))
+                                    }
+                                    Spacer(modifier = Modifier.height(10.dp))
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.End
                                     ) {
                                         Button(
-                                            onClick = { onReject(request.leave_id) },
+                                            onClick = {
+                                                if (remark.isBlank()) remarkMissing = true
+                                                else onReject(request.leave_id, remark.trim())
+                                            },
                                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFEBEE), contentColor = Color(0xFFC62828)),
                                             shape = RoundedCornerShape(8.dp),
                                             modifier = Modifier.height(36.dp)
@@ -162,7 +181,7 @@ fun ViewAllRequestsScreen(
                                         }
                                         Spacer(modifier = Modifier.width(10.dp))
                                         Button(
-                                            onClick = { onApprove(request.leave_id) },
+                                            onClick = { onApprove(request.leave_id, remark.trim()) },
                                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                                             shape = RoundedCornerShape(8.dp),
                                             modifier = Modifier.height(36.dp)
