@@ -248,7 +248,7 @@ class MainActivity : ComponentActivity() {
                                 ViewAllRequestsScreen(
                                     department = loggedInUserEntity?.emp_department ?: "Management",
                                     allRequests = allTeamRequests,
-                                    onApprove = { id ->
+                                    onApprove = { id, remark ->
                                         lifecycleScope.launch {
 <<<<<<< HEAD
                                             repository.approveLeaveApplication(id)
@@ -265,7 +265,8 @@ class MainActivity : ComponentActivity() {
 =======
                                             val application = dao.getLeaveApplicationById(id)
                                             if (application != null) {
-                                                dao.updateApplicationStatus(id, "Approved")
+                                                val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
+                                                dao.updateApplicationStatus(id, "Approved", remark.ifBlank { null }, loggedInUserEntity?.emp_id, today)
                                                 try {
                                                     val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                                                     val start = sdf.parse(application.leave_start)
@@ -289,7 +290,12 @@ class MainActivity : ComponentActivity() {
                                             }
                                         }
                                     },
-                                    onReject = { id -> lifecycleScope.launch { dao.updateApplicationStatus(id, "Rejected") } },
+                                    onReject = { id, remark ->
+                                        lifecycleScope.launch {
+                                            val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
+                                            dao.updateApplicationStatus(id, "Rejected", remark, loggedInUserEntity?.emp_id, today)
+                                        }
+                                    },
                                     onNavigateBack = { currentScreen = AppScreen.MANAGER_DASHBOARD }
 >>>>>>> origin/refactor/architecture-cleanup
                                 )

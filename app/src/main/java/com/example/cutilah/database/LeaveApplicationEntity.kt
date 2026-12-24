@@ -25,5 +25,8 @@ data class LeaveApplicationEntity(
     val leave_reason: String,
     val leave_attachment: String? = null,// String text path pointing to the file system
     val leave_status: String, // Initial status: "Pending"
-    val leave_applyDate: String
+    val leave_applyDate: String,
+    val leave_remark: String? = null,
+    val leave_decidedBy: String? = null,
+    val leave_decisionDate: String? = null
 )

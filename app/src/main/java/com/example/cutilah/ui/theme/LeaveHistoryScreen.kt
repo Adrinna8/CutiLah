@@ -220,6 +220,21 @@ fun LeaveHistoryScreen(
                                             }
                                         }
 
+                                        if (application.leave_decisionDate != null) {
+                                            Spacer(modifier = Modifier.height(12.dp))
+                                            Text("Decision", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
+                                            Text(
+                                                text = "By ${application.leave_decidedBy ?: "-"} on ${application.leave_decisionDate}",
+                                                fontSize = 14.sp,
+                                                color = Color(0xFF343A40)
+                                            )
+                                            Text(
+                                                text = "Remark: ${application.leave_remark ?: "None"}",
+                                                fontSize = 14.sp,
+                                                color = Color(0xFF343A40)
+                                            )
+                                        }
+
                                         if (!application.leave_attachment.isNullOrEmpty()) {
                                             Spacer(modifier = Modifier.height(12.dp))
                                             Row(verticalAlignment = Alignment.Top) {
