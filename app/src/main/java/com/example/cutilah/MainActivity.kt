@@ -3,7 +3,10 @@ package com.example.cutilah
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+<<<<<<< HEAD
+=======
 import androidx.compose.foundation.layout.Box
+>>>>>>> origin/refactor/architecture-cleanup
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -36,6 +39,10 @@ import java.util.Date
 import java.util.Locale
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
+import com.example.cutilah.database.LeaveRepository
+=======
+>>>>>>> origin/refactor/architecture-cleanup
 import kotlinx.coroutines.flow.first
 
 class MainActivity : ComponentActivity() {
@@ -56,6 +63,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+<<<<<<< HEAD
+        val cutiLahDatabase = CutiLahDatabase.getDatabase(this)
+        val dao = cutiLahDatabase.leaveDao()
+        val repository = LeaveRepository(dao)
+
+        lifecycleScope.launch {
+            repository.seedDefaultAccounts()
+=======
         val database = CutiLahDatabase.getDatabase(this)
         val dao = database.leaveDao()
 
@@ -64,6 +79,7 @@ class MainActivity : ComponentActivity() {
             dao.insertEmployee(EmployeeEntity("E001", "Adrinna", "eit001@comp.com", "0123456789", "eit001", "Software Engineering", "Lido", "EMPLOYEE"))
             dao.insertEmployee(EmployeeEntity("M001", "Sarah (Manager)", "mit001@comp.com", "0123456789", "mit001", "HR", "Penampang", "MANAGER"))
             dao.insertEmployee(EmployeeEntity("A001", "Admin", "admin01@comp.com", "0123456789", "admin01", "HR", "Kota Belud", "ADMIN"))
+>>>>>>> origin/refactor/architecture-cleanup
         }
 
         setContent {
@@ -132,7 +148,11 @@ class MainActivity : ComponentActivity() {
                             AppScreen.LOGIN -> {
                                 LoginScreen(onLoginClick = { email, password ->
                                     lifecycleScope.launch {
+<<<<<<< HEAD
+                                        val user = repository.loginUser(email, password)
+=======
                                         val user = dao.loginUser(email, password)
+>>>>>>> origin/refactor/architecture-cleanup
                                         if (user != null) {
                                             loggedInUserEntity = user
                                             currentScreen = when (user.role.uppercase()) {
@@ -230,6 +250,19 @@ class MainActivity : ComponentActivity() {
                                     allRequests = allTeamRequests,
                                     onApprove = { id ->
                                         lifecycleScope.launch {
+<<<<<<< HEAD
+                                            repository.approveLeaveApplication(id)
+                                        }
+                                    },
+                                    onReject = { id ->
+                                        lifecycleScope.launch {
+                                            repository.rejectLeaveApplication(id)
+                                        }
+                                    },
+                                    onNavigateBack = {
+                                        currentScreen = AppScreen.MANAGER_DASHBOARD
+                                    }
+=======
                                             val application = dao.getLeaveApplicationById(id)
                                             if (application != null) {
                                                 dao.updateApplicationStatus(id, "Approved")
@@ -258,6 +291,7 @@ class MainActivity : ComponentActivity() {
                                     },
                                     onReject = { id -> lifecycleScope.launch { dao.updateApplicationStatus(id, "Rejected") } },
                                     onNavigateBack = { currentScreen = AppScreen.MANAGER_DASHBOARD }
+>>>>>>> origin/refactor/architecture-cleanup
                                 )
                             }
 
