@@ -9,6 +9,8 @@ Mobile-based Employee Leave Management System (Android Studio / Kotlin) maintain
 
 ## Demo Credentials (Baseline v1.0)
 - **Admin:** `admin01@comp.com` / `admin01`
+- **Manager:** `mit001@comp.com` / `mit001`
+- **Employee:** `eit001@comp.com` / `eit001`
 
 ## Branch Structure
 - `main`: Stable baseline (`v1.0` legacy, `v2.0` evolved)
