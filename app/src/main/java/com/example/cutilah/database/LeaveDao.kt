@@ -60,8 +60,8 @@ interface LeaveDao {
     @Query("SELECT * FROM LeaveApplication ORDER BY leave_id DESC")
     fun getAllLeaveApplicationsStream(): Flow<List<LeaveApplicationEntity>>
 
-    @Query("UPDATE LeaveApplication SET leave_status = :status WHERE leave_id = :id")
-    suspend fun updateApplicationStatus(id: Int, status: String)
+    @Query("UPDATE LeaveApplication SET leave_status = :status, leave_remark = :remark, leave_decidedBy = :decidedBy, leave_decisionDate = :date WHERE leave_id = :id")
+    suspend fun updateApplicationStatus(id: Int, status: String, remark: String?, decidedBy: String?, date: String)
 
     @Query("SELECT * FROM LeavePolicy ORDER BY policy_id DESC")
     fun getAllLeavePoliciesStream(): Flow<List<LeavePolicyEntity>>
